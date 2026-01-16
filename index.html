@@ -4,147 +4,56 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Weather App</title>
-    <style>
-      body {
-        font-family: Arial, sans-serif;
-        text-align: center;
-        margin-top: 40px;
-      }
-
-      h1 {
-        color: #0d6efd;
-        margin: 10px;
-      }
-
-      h2 {
-        font-size: 30px;
-        margin: 10px 0 30px 0;
-      }
-
-      .forecast {
-        list-style: none;
-        padding: 0;
-        margin: 20px 0;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 25px;
-      }
-
-      .forecast li {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        font-size: 18px;
-        gap: 5px;
-      }
-
-      .icon {
-        font-size: 24px;
-      }
-
-      .day {
-        font-weight: 600;
-      }
-
-      .temps {
-        margin-top: 3px;
-      }
-
-      .low {
-        color: #555;
-        font-weight: 400;
-      }
-
-      .high {
-        color: #000;
-        font-weight: 700;
-      }
-
-      .forecast li:hover {
-        background-color: #fff8dc;
-        border-radius: 10px;
-        transition: background-color 0.3s ease;
-        cursor: pointer;
-      }
-
-      button {
-        display: block;
-        margin: 30px auto;
-        border: none;
-        border-radius: 30px;
-        padding: 12px 25px;
-        background-color: #0d6efd;
-        color: white;
-        font-size: 16px;
-        transition: all 0.3s ease-in-out;
-      }
-
-      button:hover {
-        background: white;
-        color: #0d6efd;
-        border: 1px solid #0d6efd;
-        cursor: pointer;
-      }
-
-      p {
-        font-size: 14px;
-        color: #555;
-      }
-    </style>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/axios@1.13.2/dist/axios.min.js"></script>
   </head>
+
   <body>
-    <h1>🌤 <br />Currently 30&deg;C in Kabul</h1>
-    <h2>13&deg; / <strong>30&deg;</strong></h2>
+    <div class="container">
+      <form class="search-bar" id="search-bar">
+        <input
+          type="text"
+          placeholder="Enter a city.."
+          id="search-bar-input"
+          required
+        />
+        <button type="submit">Search</button>
+      </form>
 
-    <ul class="forecast">
-      <li>
-        <span class="icon">🌧️</span>
-        <span class="day">Tomorrow</span>
-        <div class="temps">
-          <span class="low">10&deg;</span> /
-          <span class="high">25&deg;</span>
+      <hr />
+
+      <section class="weather-today">
+        <div class="today-info">
+          <h1 class="weather-app" id="city"></h1>
+          <p>
+            <span id="time"></span>, <span id="description"></span> <br />
+            Humidity: <strong id="humidity"></strong>, Wind:
+            <strong id="wind-speed"></strong>
+          </p>
         </div>
-      </li>
 
-      <li>
-        <span class="icon">⛅</span>
-        <span class="day">Saturday</span>
-        <div class="temps">
-          <span class="low">25&deg;</span> /
-          <span class="high">30&deg;</span>
+        <div class="today-temp">
+          <div id="icon"></div>
+
+          <span class="temp" id="temperature"></span
+          ><span class="unit">°C</span>
         </div>
-      </li>
+      </section>
 
-      <li>
-        <span class="icon">☀️</span>
-        <span class="day">Sunday</span>
-        <div class="temps">
-          <span class="low">28&deg;</span> /
-          <span class="high">35&deg;</span>
-        </div>
-      </li>
-    </ul>
+      <hr />
 
-    <button id="changeCityButton">Change City</button>
-
-    <p>Coded by Muzhgan Rahimi</p>
-
-    <script>
-      function changeCity() {
-        let city = prompt("What city are you living in?");
-        let degree = prompt("What is its temperature?");
-        let heading = document.querySelector("h1");
-
-        if (city && degree) {
-          heading.innerHTML = "😊 <br />Currently " + degree + "°C in " + city;
-        } else {
-          alert("Please enter a valid city and temperature.");
-        }
-      }
-
-      let changeCityButton = document.querySelector("button");
-      document.addEventListener("click", changeCity);
-    </script>
+      <footer>
+        This project was coded by
+        <a href="https://github.com/Muzhgan55/" target="_blank"
+          >Muzhgan Rahimi</a
+        >, is
+        <a href="https://github.com/Muzhgan55/weather-app" target="_blank"
+          >open-sourced on GitHub</a
+        >
+        and
+        <a href="https://www.netlify.com" target="_blank">hosted on Netlify</a>.
+      </footer>
+    </div>
+    <script src="index.js"></script>
   </body>
 </html>
